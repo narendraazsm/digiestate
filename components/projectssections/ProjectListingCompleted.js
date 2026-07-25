@@ -42,7 +42,7 @@ const ProjectListingCompleted = ({ completedProjects = [] }) => {
 
         <Col lg="12">
           {completedProjects.map(project =>
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard key={project._id} project={project} />
           )}
         </Col>
       </Row>

@@ -15,7 +15,8 @@ const ProjectCardHomePage = ({ project = {} }) => {
           alt={project?.name}
           className="img-fluid rounded-top"
           width={600}
-          height={600}
+          height={100}
+          style={{ height: "200px", objectFit: "cover" }}
         />
 
         {/* Image Count */}
@@ -50,7 +51,7 @@ const ProjectCardHomePage = ({ project = {} }) => {
 
         <div className="text-center mt-2">
           <Button
-            href="/project-details"
+            href={`/project-details/${project?.slug}`}
             color="danger"
             size="sm"
             className="rounded-pill w-100"

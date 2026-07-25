@@ -13,23 +13,21 @@ const PropertyGallery = ({ project = {} }) => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
 
-  const photos = project?.photosAndVideos?.photos || [];
-  const videos = project?.photosAndVideos?.videos || [];
-
-  // Merge photos + videos into single media array
   const media = useMemo(() => {
-    const photoItems = photos.map((photo) => ({
+  const photos = project?.photosAndVideos?.photos ?? [];
+  const videos = project?.photosAndVideos?.videos ?? [];
+
+  return [
+    ...photos.map((photo) => ({
       type: "image",
       url: photo,
-    }));
-
-    const videoItems = videos.map((video) => ({
+    })),
+    ...videos.map((video) => ({
       type: "video",
       url: video,
-    }));
-
-    return [...photoItems, ...videoItems];
-  }, [photos, videos]);
+    })),
+  ];
+}, [project]);
 
   // Prepare slides for Lightbox
   const slides = useMemo(() => {

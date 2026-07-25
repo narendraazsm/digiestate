@@ -18,18 +18,18 @@ import { submitReview } from "../../lib/api";
 
 const RatingWriteOffCanvas = ({ isVisible, onToggleVisibility, projectId }) => {
   const initialRatings = {
-    waterSupply: 1,
-    mainElectricity: 1,
-    powerBackup: 1,
-    sewageHandling: 1,
-    sportsFacility: 1,
-    parkingFacility: 1,
-    gardenGreenery: 1,
-    shopsWithinPremises: 1,
-    constructionQuality: 1,
-    commonAreaMaintenance: 1,
-    availabilityOfService: 1,
-    security: 1
+    waterSupply: 5,
+    mainElectricity: 5,
+    powerBackup: 5,
+    sewageHandling: 5,
+    sportsFacility: 5,
+    parkingFacility: 5,
+    gardenGreenery: 5,
+    shopsWithinPremises: 5,
+    constructionQuality: 5,
+    commonAreaMaintenance: 5,
+    availabilityOfService: 5,
+    security: 5
   };
 
   const [loading, setLoading] = useState(false);

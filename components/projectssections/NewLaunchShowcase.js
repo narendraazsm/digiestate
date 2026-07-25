@@ -15,6 +15,8 @@ import "swiper/css/effect-coverflow";
 
 
 import { IMAGE_URL } from "../../utils/api-config";
+import { formatNumber } from "../../utils/formatter";
+import Link from "next/link";
 
 const NewLaunchShowcase = ({ newLaunches = [] }) => {
   return (
@@ -100,16 +102,16 @@ const NewLaunchShowcase = ({ newLaunches = [] }) => {
                         </p>
 
                         <h6 className="fw-bold">
-                          {p.priceRange?.min} Onwards
+                          ₹ {formatNumber(p.priceRange?.min)} Onwards
                         </h6>
 
                         <p className="small text-light mb-3">
                           {p.status}
                         </p>
 
-                        <Button color="danger" className="rounded-pill px-4">
+                        <Link href={`/project-details/${p.slug}`} color="danger" className="btn btn-danger px-4">
                           Show Interest
-                        </Button>
+                        </Link>
                       </div>
                     </div>
                   </Card>

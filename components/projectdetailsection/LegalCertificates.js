@@ -8,11 +8,12 @@ import {
     Button,
     Collapse,
 } from "reactstrap";
-import { FaFileAlt, FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { FaFileAlt, FaChevronDown, FaChevronUp, FaFilePdf } from "react-icons/fa";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Image from "next/image";
 import { IMAGE_URL } from "../../utils/api-config";
+import Link from "next/link";
 
 const LegalCertificates = ({ project = {} }) => {
     const [openLightbox, setOpenLightbox] = useState(false);
@@ -32,47 +33,62 @@ const LegalCertificates = ({ project = {} }) => {
                     <span className="badge bg-danger ms-2">Only on DigiEstate</span>
                 </h5>
                 <p className="text-muted small mb-0">
-                    Last Updated 22 Aug’25 | Approved by RERA - With
-                    PRM/KA/RERA/1251/446/PR/051022/007735
+                    Approved by RERA - With
+                    {project?.reraNumber}
                 </p>
 
                 {/* -------- DYNAMIC CERTIFICATE ROW -------- */}
                 <Row className="mt-3 align-items-start">
-                    {certificates.slice(0, 4).map((item, index) => (
-                        <Col key={index} md="3" sm="6" xs="12">
-                            <Card className="border-0 shadow-sm">
-                                <div
-                                    className="position-relative"
-                                    onClick={() => {
-                                        setActiveIndex(index);
-                                        setOpenLightbox(true);
-                                    }}
-                                    style={{ cursor: "pointer" }}
-                                >
-                                    <Image
-                                        src={`${IMAGE_URL}${item.image}`}
-                                        alt={item.title}
-                                        width={400}
-                                        height={300}
-                                        className="rounded"
-                                        style={{ width: "100%", height: "auto" }}
-                                    />
-                                </div>
-                                <CardBody className="text-center p-2">
-                                    <Button
-                                        color="danger"
-                                        size="sm"
-                                        onClick={() => {
-                                            setActiveIndex(index);
-                                            setOpenLightbox(true);
+                    {certificates.slice(0, 4).map((item, index) => {
+                        const fileUrl = `${IMAGE_URL}${item.url}`;
+                        const isPdf = item.url?.toLowerCase().endsWith(".pdf");
+
+                        return (
+                            <Col key={index} md="3" sm="6" xs="12">
+                                <Card className="border-0 shadow-sm">
+                                    {item.name && (
+                                        <div className="p-2 text-center">
+                                            <h6 className="fw-bold mb-0">{item.name}</h6>
+                                        </div>
+                                    )}
+
+                                    <div
+                                        className="position-relative d-flex justify-content-center align-items-center"
+                                        style={{
+                                            background: "#f8f9fa",
                                         }}
                                     >
-                                        View
-                                    </Button>
-                                </CardBody>
-                            </Card>
-                        </Col>
-                    ))}
+                                        {isPdf ? (
+                                            <div className="text-center">
+                                                <FaFilePdf size={100} color="#dc3545" />
+                                                <p className="mt-2 mb-0">PDF Document</p>
+                                            </div>
+                                        ) : (
+                                            <Image
+                                                src={fileUrl}
+                                                alt={item.title}
+                                                width={400}
+                                                height={300}
+                                                className="rounded"
+                                                style={{ width: "100%", height: "auto" }}
+                                            />
+                                        )}
+                                    </div>
+
+                                    <CardBody className="text-center p-2">
+                                        <Link
+                                            href={fileUrl}
+                                            color="danger"
+                                            size="sm"
+                                            target="_blank"
+                                        >
+                                            View
+                                        </Link>
+                                    </CardBody>
+                                </Card>
+                            </Col>
+                        );
+                    })}
 
                     {certificates.length > 4 && (
                         <Col md="12" className="d-flex align-items-center mt-4">
@@ -97,62 +113,6 @@ const LegalCertificates = ({ project = {} }) => {
                     src: item.image,
                 }))}
             />
-
-            {/* -------- HIGHLIGHTS (STATIC - UNCHANGED) -------- */}
-            {/* -------- HIGHLIGHTS -------- */}
-            <Card className="border mt-4">
-                <CardBody>
-                    <h5 className="fw-bold mb-3">
-                        Sumadhura Capitol Residences Highlights
-                    </h5>
-
-                    {project?.highlights?.length > 0 && (
-                        <>
-                            <Row className="gy-2 small">
-                                {/* Show first 6 */}
-                                {project.highlights.slice(0, 6).map((item, index) => (
-                                    <Col key={index} md="6">
-                                        <strong>{item}</strong>
-                                    </Col>
-                                ))}
-                            </Row>
-
-                            {/* Show remaining inside collapse */}
-                            {project.highlights.length > 6 && (
-                                <>
-                                    <Collapse isOpen={collapse}>
-                                        <Row className="mt-3 gy-2 small">
-                                            {project.highlights.slice(6).map((item, index) => (
-                                                <Col key={index} md="6">
-                                                    <strong>{item}</strong>
-                                                </Col>
-                                            ))}
-                                        </Row>
-                                    </Collapse>
-
-                                    <div className="text-start mt-3">
-                                        <Button
-                                            color="link"
-                                            className="text-st fw-bold p-0"
-                                            onClick={toggleCollapse}
-                                        >
-                                            {collapse ? (
-                                                <>
-                                                    View Less <FaChevronUp />
-                                                </>
-                                            ) : (
-                                                <>
-                                                    View More <FaChevronDown />
-                                                </>
-                                            )}
-                                        </Button>
-                                    </div>
-                                </>
-                            )}
-                        </>
-                    )}
-                </CardBody>
-            </Card>
         </section>
     );
 };

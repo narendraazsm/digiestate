@@ -13,7 +13,7 @@ const AdsBanner = ({ websiteSettings = {} }) => {
         <Row>
           <Col md="12">
             <h4 className="fw-bold mb-4">
-              PataBadloLifeBadlo Inspiration
+              {websiteSettings?.adBannerTitle}
               <span
                 style={{
                   display: "block",

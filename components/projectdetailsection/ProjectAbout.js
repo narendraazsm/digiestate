@@ -12,6 +12,8 @@ import {
 } from "react-icons/fa";
 import ProjectAboutOffcanvas from "./ProjectAboutOffcanvas";
 import ProjectAmenitiesOffcanvas from "./ProjectAmenitiesOffcanvas";
+import { IMAGE_URL } from "../../utils/api-config";
+import Image from "next/image";
 
 const ProjectAbout = ({ project = {} }) => {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
@@ -67,9 +69,23 @@ const ProjectAbout = ({ project = {} }) => {
                     >
                       <Card className="shadow-sm h-100 text-center border-0 bg-light">
                         <CardBody>
-                          <FaLeaf className="fs-5 text-st mb-2" />
+                          {
+                            item.image ? (
+                              <Image
+                                src={`${IMAGE_URL}${item.image}`}
+                                alt={item.name}
+                                className=""
+                                width={50}
+                                height={50}
+                                style={{ width: "50px", height: "50px" }}
+                              />
+                            ): (
+                              <FaLeaf size={28} className="bg-light p-2 rounded-circle text-st" />
+                            )
+                          }
+                          {/* <FaLeaf className="fs-5 text-st mb-2" /> */}
                           <h6 className="fw-semibold mt-2">
-                            {item}
+                            {item.name}
                           </h6>
                         </CardBody>
                       </Card>
@@ -128,6 +144,7 @@ const ProjectAbout = ({ project = {} }) => {
       <ProjectAboutOffcanvas
         isAboutOpen={isAboutOpen}
         toggle={toggleAbout}
+        title={project?.title}
         about={project?.about}
       />
 

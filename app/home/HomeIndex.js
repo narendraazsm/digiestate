@@ -92,7 +92,7 @@ export default function HomeIndex() {
           <FreshProperties  upcomingProjects={upcomingProjects}/>
         )
       }
-      <NewLaunchShowcase  newLaunches={newLaunches}/>
+      <NewLaunchShowcase  newLaunches={websiteSettings.popularProjects}/>
       {/* <BottomNav /> */}
     </>
   );
