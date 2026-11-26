@@ -12,7 +12,7 @@ const ProjectCardHomePage = ({ project = {} }) => {
       <div className="position-relative">
         <Image
           src={`${IMAGE_URL}${project?.photosAndVideos?.photos?.[0]}`}
-          alt={project?.name}
+          alt={project?.name || "Project Image"}
           className="img-fluid rounded-top"
           width={600}
           height={100}

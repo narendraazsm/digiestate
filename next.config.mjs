@@ -1,9 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  
-  // output: "export",
+  /* config options here */
+  // experimental: {
+  //   agentFeedback: true,
+  // },
+  // cacheComponents: true,
+  // partialPrefetching: true,
+  // reactCompiler: true,
   images: {
-    unoptimized: true
+    unoptimized: true, 
   }
 };
 
